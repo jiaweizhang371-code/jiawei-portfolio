@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3efe7">
+  <meta name="description" content="宝鸡中华石鼓园石鼓阁的交互式三维模型与建造顺序示意。">
+  <title>宝鸡石鼓阁 · 三维建造预演</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='6' fill='%23963e2d'/%3E%3Cpath d='M10 30h20M13 24h14M15 18h10M17 13h6M20 9v4M17 18v-5m6 5v-5M15 24v-6m10 6v-6M13 30v-6m14 6v-6' fill='none' stroke='%23fff5e5' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./site.css?v=steady-boxes-1">
+  <script src="./viewer.js?v=steady-boxes-1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#scene-panel">跳转到三维预览</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon-library" aria-hidden="true" focusable="false">
+    <symbol id="i-tower" viewBox="0 0 24 24"><path d="M2.5 22h19M5 17h14M7 12h10M9 7h6m-3-5v5M9 12V7m6 5V7M7 17v-5m10 5v-5M5 22v-5m14 5v-5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></symbol>
+    <symbol id="i-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/></symbol>
+    <symbol id="i-front" viewBox="0 0 24 24"><path d="M4 20V8h16v12zM8 8l4-5 4 5M10 20v-6h4v6"/></symbol>
+    <symbol id="i-top" viewBox="0 0 24 24"><path d="m12 3 9 9-9 9-9-9zM9 12h6m-3-3v6"/></symbol>
+    <symbol id="i-explode" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4-9 4zm0 5 9 4 9-4M3 17l9 4 9-4"/></symbol>
+    <symbol id="i-fullscreen" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="2.5"/></symbol>
+    <symbol id="i-previous" viewBox="0 0 24 24"><path d="M5 5v14m14-14-10 7 10 7z"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7z"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7m-2-7V5m0 6h6"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-tower"/></svg></span>
+        <span>中华石鼓园</span>
+      </div>
+      <nav class="masthead-actions" aria-label="页面导航">
+        <a class="render-link" href="#finished-render">完工渲染</a>
+        <a class="download" id="download-model" href="./shigu-tower.glb" download="shigu-tower.glb">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>下载模型</span><span class="download-format">GLB</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="heading">
+      <div class="intro-main">
+        <p class="eyebrow">陕西宝鸡 <span aria-hidden="true">/</span> 石鼓山</p>
+        <h1 id="heading">石鼓阁 <span>三维建造预演</span></h1>
+        <p class="intro-copy">从台基到五重檐，逐道工序查看楼阁的构造。</p>
+      </div>
+      <dl class="facts" aria-label="公开建筑资料">
+        <div><dt>建筑总高</dt><dd>56.9 <small>米</small></dd></div>
+        <div><dt>层数</dt><dd class="fact-word">外五内九</dd></div>
+        <div><dt>建筑风格</dt><dd class="fact-word">仿秦汉</dd></div>
+      </dl>
+    </section>
+
+    <div class="workbench">
+      <section class="scene-card" id="scene-panel" data-viewer-panel aria-label="三维预览" tabindex="-1">
+        <div id="viewport" class="viewport"></div>
+        <div class="scene-top">
+          <span class="scene-name" id="scene-step">完工视图</span>
+          <span class="scene-hint"><span class="desktop-hint">拖动旋转 · 滚轮缩放</span><span class="touch-hint">拖动旋转 · 双指缩放</span></span>
+        </div>
+        <div id="scene-status" class="scene-status" role="status">正在加载石鼓阁模型…</div>
+        <noscript><p class="no-script">请开启 JavaScript 以查看三维模型和施工动画。</p></noscript>
+        <div class="view-controls" aria-label="视图控制">
+          <div class="view-modes">
+            <button id="orbit" type="button" title="切换斜视视角" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-orbit"/></svg><span>斜视</span></button>
+            <button id="front" type="button" title="切换正面视角" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-front"/></svg><span>正面</span></button>
+            <button id="top" type="button" title="切换俯视视角" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-top"/></svg><span>俯视</span></button>
+            <button id="explode" type="button" title="切换分解视图" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-explode"/></svg><span>分解</span></button>
+          </div>
+          <button id="fullscreen" class="fullscreen" type="button" title="切换全屏" aria-label="切换全屏"><svg class="icon"><use href="#i-fullscreen"/></svg></button>
+        </div>
+      </section>
+
+      <section class="timeline-card" aria-label="建造时间轴">
+        <div class="timeline-main">
+          <div class="transport" aria-label="播放控制">
+            <button class="play" id="play" type="button" aria-label="播放施工动画"><svg class="icon"><use href="#i-play"/></svg><span>播放</span></button>
+            <button id="prev" type="button" title="上一阶段" aria-label="上一阶段"><svg class="icon"><use href="#i-previous"/></svg></button>
+            <button id="next" type="button" title="下一阶段" aria-label="下一阶段"><svg class="icon"><use href="#i-next"/></svg></button>
+            <button id="reset" type="button" title="回到起点" aria-label="回到起点"><svg class="icon"><use href="#i-reset"/></svg></button>
+          </div>
+          <div class="seek">
+            <div class="seek-caption"><label for="timeline">建造时间轴</label><output id="progress-label" for="timeline" aria-live="off">100%</output></div>
+            <input id="timeline" type="range" min="0" max="8" step="0.01" value="8">
+          </div>
+          <button id="finish" type="button" class="finish">查看完工</button>
+        </div>
+      </section>
+
+      <aside class="inspector" aria-labelledby="inspector-heading">
+        <div class="inspector-header"><h2 id="inspector-heading">施工工序</h2><span id="stage-current">工序 08 / 08</span></div>
+        <div id="stage-list" class="stage-list" aria-label="选择施工阶段"></div>
+        <div class="stage-details" aria-labelledby="stage-title">
+          <div id="stage-narrative">
+            <h3 id="stage-title">屋顶与匾额收尾</h3>
+            <p id="stage-description">选择施工阶段查看构件，或播放全程动画。</p>
+            <ul id="stage-components" class="stage-components"></ul>
+          </div>
+          <label class="focus-switch"><input id="focus-stage" type="checkbox"><span class="switch-track" aria-hidden="true"></span><span>突出本阶段构件</span></label>
+        </div>
+      </aside>
+    </div>
+
+    <section class="finished-render" id="finished-render" aria-labelledby="render-title">
+      <figure class="render-plate">
+        <img src="./shigu-tower-render.webp" width="1500" height="1120" loading="lazy" decoding="async"
+             alt="石鼓阁完工模型的 Blender 渲染。正面折返台阶通向红柱白墙的阁身，五重灰瓦屋面逐层收进。">
+        <figcaption><span>完工模型 · 前侧视角</span><a href="./shigu-tower-render.webp" target="_blank" rel="noopener">查看原图</a></figcaption>
+      </figure>
+      <div class="render-notes">
+        <p class="eyebrow">Blender 渲染</p>
+        <h2 id="render-title">完工渲染</h2>
+        <p>从正面斜看石鼓阁，能同时看清五重灰瓦、中段凸出的檐面和台基前的折返石阶。</p>
+        <dl class="material-notes" aria-label="外观细部">
+          <div><dt><i class="material-swatch tile" aria-hidden="true"></i>灰瓦</dt><dd>屋面瓦垄与起翘檐角</dd></div>
+          <div><dt><i class="material-swatch timber" aria-hidden="true"></i>红柱</dt><dd>柱梁、斗拱与回廊木栏</dd></div>
+          <div><dt><i class="material-swatch masonry" aria-hidden="true"></i>青砖</dt><dd>台基错缝砌纹与石额</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <details class="references">
+      <summary><span>资料与建模说明</span><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></summary>
+      <div class="reference-body">
+        <p>建筑外形、总高和层数参考公开资料与实景照片。上方吊装、侧向对位和翻轴用于演示构件的承托关系。基础、内部梁柱、楼层标高及施工顺序为示意，未经工程图核对。</p>
+        <ul>
+          <li><a href="https://www.bjqtm.com/dwgk/%E4%B8%AD%E5%8D%8E%E7%9F%B3%E9%BC%93%E5%9B%AD" target="_blank" rel="noopener noreferrer">宝鸡青铜器博物院 · 陈仓石鼓阁规格</a></li>
+          <li><a href="https://jtysj.baoji.gov.cn/col3175/col3181/202409/t20240927_888110.html" target="_blank" rel="noopener noreferrer">宝鸡市交通运输局 · 白墙、灰瓦与红柱</a></li>
+          <li><a href="https://www.bjqtm.com/gzzx/gnyw/%E5%8F%8C%E8%8A%82%E6%9C%9F%E9%97%B4-%E6%9D%A5%E4%B8%AD%E5%8D%8E%E7%9F%B3%E9%BC%93%E5%9B%AD-%E4%BA%AB%E5%8F%97%E6%83%AC%E6%84%8F%E6%97%B6%E5%85%89-%E5%AE%9D%E9%B8%A1%E9%9D%92" target="_blank" rel="noopener noreferrer">宝鸡青铜器博物院 · 石鼓阁实景</a></li>
+        </ul>
+      </div>
+    </details>
+  </main>
+</body>
+</html>

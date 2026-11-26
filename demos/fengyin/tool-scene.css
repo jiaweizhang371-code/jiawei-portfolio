@@ -1,0 +1,42 @@
+/* Quiet object navigation, drawn as a printmaker's working table. */
+.tscene-container{color:#37392f;box-sizing:border-box}
+.tscene-container *{box-sizing:border-box}
+.tscene-table{margin:0;padding:0}
+.tscene-heading{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin:0 0 24px;padding:0 2%}
+.tscene-heading>span{font:500 9px/1.6 Arial,sans-serif;letter-spacing:.2em;color:#827969}
+body.inner .tscene-heading h2,.tscene-heading h2{font:400 clamp(19px,2.2vw,27px)/1.5 "Songti SC","SimSun",serif;letter-spacing:.08em;margin:0;color:#444539}
+.tscene-surface{position:relative;width:100%;background:#f1ecdf;border-top:1px solid #e1dacb;border-bottom:1px solid #e1dacb}
+.tscene-scene{display:block;width:100%;height:auto;overflow:visible}
+.tscene-object{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.tscene-hit{fill:transparent;stroke:transparent;stroke-width:1.5;pointer-events:all;vector-effect:non-scaling-stroke}
+.tscene-form{transition:filter .24s ease;pointer-events:none}
+.tscene-object:hover .tscene-form,.tscene-object:focus-visible .tscene-form{filter:brightness(1.035)}
+.tscene-object:focus-visible .tscene-hit{stroke:#b23828;stroke-dasharray:3 5}
+.tscene-callout{pointer-events:none}
+.tscene-point-ring{fill:#f8f3e7;stroke:#b23828;stroke-width:1;opacity:.6;transition:opacity .18s}
+.tscene-point{fill:#b23828}
+.tscene-label{font:400 17px/1.5 "Microsoft YaHei","PingFang SC",sans-serif;letter-spacing:.08em;fill:#5e5545;opacity:0;transition:opacity .18s}
+.tscene-object:hover .tscene-label,.tscene-object:focus-visible .tscene-label{opacity:1}
+.tscene-object:hover .tscene-point-ring,.tscene-object:focus-visible .tscene-point-ring{opacity:1}
+@media(max-width:800px){.tscene-heading{display:block;margin-bottom:20px}.tscene-heading>span{display:block;margin-bottom:8px}.tscene-heading h2{font-size:22px}}
+@media(hover:none){.tscene-label{opacity:1}}
+@media(prefers-reduced-motion:reduce){.tscene-form,.tscene-label,.tscene-point-ring{transition:none}}
+/* The original engraved objects on a warmer tabletop and in the App card system. */
+.tscene-container{margin:0;color:#37392f}
+.tscene-heading{padding:0;margin-bottom:15px;gap:12px}
+.tscene-heading>span{color:#665a47;font-weight:650}
+.tscene-heading h2{font-family:var(--serif);font-weight:700;letter-spacing:.01em;color:#332b21}
+.tscene-surface{background:#f0e4ce;border:1px solid #e1d2b7;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px #61422712,0 17px 43px -28px #4f351e60;isolation:isolate}
+.tscene-surface:before{position:absolute;inset:0;content:"";z-index:-1;background:repeating-linear-gradient(173deg,#9466370f 0 1px,transparent 1px 17px,#94663708 18px 20px),radial-gradient(ellipse at 54% 40%,#faf0de,transparent 73%);pointer-events:none}
+.tscene-number{pointer-events:none;position:absolute;bottom:10px;right:13px;border:1px solid #a6382833;color:#833e33;font-size:10px;letter-spacing:.08em;padding:2px 4px;border-radius:3px}
+.tscene-point-ring{fill:#fff4d8;stroke:#a43a2a;opacity:.85;stroke-width:1.4}
+.tscene-point{fill:#a33124}
+.tscene-label{fill:#49352a;font-weight:600}
+.tscene-object:hover .tscene-form,.tscene-object:focus-visible .tscene-form{filter:brightness(1.05) drop-shadow(2px 4px 4px #54351a2b)}
+.tscene-cue{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:10px 0 0;color:#665a47;font-size:12px}
+.tscene-cue:before{width:7px;height:7px;content:"";margin-right:4px;border-radius:50%;background:#a33124;box-shadow:0 0 0 3px #a331241e}
+.tscene-compact .tscene-label{opacity:1;font-size:24px}
+.tscene-compact .tscene-point-ring{r:10px}
+.tscene-compact .tscene-point{r:4px}
+.tscene-compact .tscene-heading>span{font-size:9px}
+.tscene-compact .tscene-heading h2{font-size:clamp(18px,5vw,24px)}
