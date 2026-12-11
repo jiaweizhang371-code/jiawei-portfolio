@@ -1,0 +1,17 @@
+.fy-research .fy-panel{background:var(--paper-light)}
+.fy-research :is(h2,button,input){scroll-margin-block:95px}
+.fy-research h2:first-child,.fy-research .fy-re-led h2{margin-top:0}
+.fy-research .fy-re-choose>label{display:block;font-weight:650;margin-bottom:6px}
+.fy-research select{min-height:44px;max-width:100%;margin-bottom:13px;border:1px solid var(--line);border-radius:8px;padding:5px 12px;background:var(--white)}
+.fy-re-samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-block:16px}
+.fy-re-workbench{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:20px;align-items:center;margin-block:16px}
+.fy-research figure{margin:0;min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.fy-research canvas{display:block;width:100%;height:auto;aspect-ratio:480/352}
+.fy-research figcaption{padding:9px 13px;font-size:14px;color:var(--muted)}
+.fy-research figcaption strong{display:block;color:var(--ink)}
+.fy-re-controls label{display:flex;justify-content:space-between;font-size:14px;font-weight:650}
+.fy-re-controls input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--red)}
+.fy-re-quiz h2{font-size:clamp(25px,4vw,36px)}
+.fy-re-results ul{padding-left:22px}
+.fy-re-clear{background:var(--paper);border-radius:10px;padding:12px;margin-top:12px}
+@media(max-width:650px){.fy-re-samples,.fy-re-workbench{grid-template-columns:minmax(0,1fr)}.fy-research canvas{max-height:250px;object-fit:contain}}

@@ -91,6 +91,7 @@ function eventDetail(m,slug){
    if(write(d)){api().notify(cancel?'已取消本次报名':'报名成功 · 本机记录');eventDetail(m,slug);m.querySelector('.cm-event-info .fy-actions :is(button,a)')?.focus();}
  };
  m.querySelector('#cm-book')?.addEventListener('click',()=>act(false));m.querySelector('#cm-book-cancel')?.addEventListener('click',()=>act(true));
+ window.PersonalExtra?.renderEvents(m,['event',slug]);
 }
 const personalNav=active=>`<nav class="cm-account-nav cm-card" aria-label="个人中心"><a href="#/account"${active==='account'?' aria-current="page"':''}>个人资料</a><a href="#/library">我的印作</a><a href="#/library/favorites">收藏的年画</a><a href="#/account/bookings"${active==='bookings'?' aria-current="page"':''}>我的报名</a><a href="#/organizer">组织活动</a></nav>`;
 function account(m,part){
@@ -104,6 +105,7 @@ function account(m,part){
  const f=m.querySelector('#cm-profile-form');
  if(f)f.onsubmit=ev=>{ev.preventDefault();const d=read(),member=me(d),name=String(new FormData(f).get('name')).trim();if(!member)return account(m,part);if(!name||name.length>24){api().notify('昵称需为 1–24 个字符。');return;}member.name=name;if(write(d)){api().notify('昵称已更新');account(m,part);m.querySelector('[name=name]')?.focus();}};
  m.querySelector('#cm-logout')?.addEventListener('click',()=>{const d=read();d.session=null;if(write(d)){api().notify('已退出登录');api().go('account');}});
+ if(!showBookings){window.PersonalExtra?.renderAccount(m);m.querySelector('.cm-account-main')?.insertAdjacentHTML('beforeend',`<div class="fy-actions fy-extension-links">${route('learning','我的研习手册')}${route('curation','自建藏品专题')}${route('materials?saved=1','我的资料收藏')}</div>`);window.BackupExtra?.render(m);}
 }
 function organizers(m,part){
  const s=read(),u=me(s);

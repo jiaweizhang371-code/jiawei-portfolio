@@ -1,0 +1,55 @@
+.fy-px-header{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fy-px-header h2,.fy-px-events .fy-sectionhead h2{margin:4px 0 0}
+.fy-px-count,.fy-px-muted{color:var(--muted);font-size:.875rem;white-space:nowrap}
+.fy-px-account .fy-note{margin-bottom:0}
+.fy-px-stamps{margin:18px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fy-px-stamp{min-width:0;padding:13px 10px 11px;display:grid;justify-items:center;gap:6px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper-light);color:var(--ink);text-align:center}
+.fy-px-stamp>span{display:grid;place-items:center;width:39px;height:39px;border:1px solid currentColor;border-radius:4px;color:var(--muted);font:700 1.24rem/1 var(--serif)}
+.fy-px-stamp[data-earned=true]>span{color:var(--red);background:#f5ebe6}
+.fy-px-stamp>strong{font-size:.875rem;line-height:1.35}
+.fy-px-stamp>small{font-size:.8125rem;color:var(--muted)}
+.fy-px-stamp:hover{color:var(--red)}
+.fy-px-archive,.fy-px-exhibit{margin-top:22px}
+.fy-px-filters{display:grid;align-items:end;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,.8fr));gap:10px;margin-top:16px}
+.fy-px-filters label,.fy-px-caption{display:grid;gap:4px;min-width:0;font-size:.875rem;font-weight:650}
+.fy-px-filters :is(input,select),.fy-px-caption input{width:100%;min-height:44px;padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:var(--paper-light);color:var(--ink);font:inherit}
+.fy-px-filters select{appearance:none;padding-right:25px;background:var(--paper-light) url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2214%22 height=%2210%22%3E%3Cpath d=%22m2 2 5 5 5-5%22 stroke=%22%23355343%22 fill=%22none%22 stroke-width=%221.5%22/%3E%3C/svg%3E') right 9px center no-repeat}
+.fy-px-record{min-width:0}
+.fy-px-recordlinks{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;min-height:36px;margin:3px 2px 0}
+.fy-px-select{display:inline-flex;align-items:center;min-height:42px;gap:7px;color:var(--ink);font-size:.875rem;cursor:pointer}
+.fy-px-select input{width:18px;height:18px;margin:0;accent-color:var(--red)}
+.fy-px-draftart{display:grid;place-items:center;width:100%;aspect-ratio:1.55;text-align:center;background:var(--paper-light);color:var(--red);font:700 1.6rem/1.03 var(--serif);letter-spacing:.1em}
+.fy-px-deck>.fy-blank{grid-column:1/-1}
+.fy-px-deck:empty{display:none}
+.fy-px-caption{margin-bottom:12px}
+.fy-px-selection{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.fy-px-selection:empty{display:none}
+.fy-px-selection figure{margin:0;min-width:0;background:var(--paper-light);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.fy-px-selection img{width:100%;aspect-ratio:1.4;object-fit:contain;display:block}
+.fy-px-selection figcaption{font-size:.8125rem;line-height:1.4;overflow-wrap:anywhere;padding:6px}
+.fy-px-exhibit button:disabled{opacity:.55;cursor:not-allowed}
+.fy-px-exhibit h2{scroll-margin:88px}
+.fy-px-programmes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fy-px-programme{display:grid;align-content:start;min-width:0;overflow:hidden}
+.fy-px-programme>img{width:100%;display:block;aspect-ratio:1.95;object-fit:cover}
+.fy-px-programme-copy{padding:14px}
+.fy-px-programme h3{margin:0;font:700 1.24rem/1.25 var(--serif);color:var(--ink)}
+.fy-px-programme p{font-size:.875rem;color:var(--muted);line-height:1.65}
+.fy-px-programme .fy-btn{padding:8px 12px}
+.fy-px-programmes.is-detail{grid-template-columns:1fr}
+.fy-px-programmes.is-detail .fy-px-programme{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);align-content:stretch;align-items:center}
+.fy-px-programmes.is-detail .fy-px-programme>img{height:100%;max-height:210px}
+@media(max-width:720px){
+  .fy-px-programmes{grid-template-columns:1fr;gap:10px}
+  .fy-px-programme{grid-template-columns:minmax(0,.55fr) minmax(0,1fr);align-items:center}
+  .fy-px-programme>img{height:100%;max-height:230px}
+}
+@media(max-width:460px){
+  .fy-px-stamps{gap:6px}
+  .fy-px-stamp{padding:8px 4px;gap:4px}
+  .fy-px-stamp>span{width:32px;height:32px}
+  .fy-px-filters{grid-template-columns:1fr 1fr}
+  .fy-px-filters label:first-child{grid-column:1/-1}
+  .fy-px-programme,.fy-px-programmes.is-detail .fy-px-programme{grid-template-columns:1fr}
+  .fy-px-programme>img,.fy-px-programmes.is-detail .fy-px-programme>img{height:auto;max-height:200px}
+}

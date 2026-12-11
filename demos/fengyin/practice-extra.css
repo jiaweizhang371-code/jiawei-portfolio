@@ -1,0 +1,46 @@
+.pr-practice .fy-ws-head h1{max-width:22em;text-wrap:balance}
+.pr-practice .fy-ws-head p{max-width:38em}
+.pr-practice .pr-choices{margin:0 0 16px;gap:8px}
+.pr-choices a[aria-current]{background:#f5ebe6;color:var(--red);border-color:#e8cfc0}
+.pr-practice .pr-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pr-practice figcaption{margin-top:7px;color:var(--muted);font-size:.875rem}
+.pr-practice .pr-offset{font-variant-numeric:tabular-nums;margin:0 0 10px;color:var(--muted)}
+.pr-offset strong{color:var(--ink)}
+.pr-offset span[aria-hidden]{background:#efe8d5;color:#716044;border-radius:4px;padding:2px 6px;margin-right:5px}
+.pr-practice .pr-status{min-height:1.55em;margin-bottom:0;color:var(--green)}
+.pr-practice .pr-nudge{margin-bottom:13px}
+.pr-practice .pr-video,.pr-practice .pr-reset{background:var(--paper-light);border:1px solid var(--line);border-radius:var(--radius);padding:0 14px 0;color:var(--ink)}
+.pr-practice .pr-video{margin-top:12px}
+.pr-practice .pr-video[open],.pr-practice .pr-reset[open]{padding-bottom:14px}
+.pr-practice summary{cursor:pointer;min-height:44px;padding:9px 0;font-weight:650;font-size:.95rem;color:var(--green)}
+.pr-practice summary::marker{color:var(--red)}
+.pr-practice .pr-video figure{margin:4px 0 8px}
+.pr-practice .pr-video video{max-width:100%;width:510px;display:block;background:var(--ink);border-radius:8px}
+.pr-practice .pr-mini canvas{width:min(100%,360px);height:auto;display:block;border-radius:7px;border:1px solid var(--line)}
+.pr-practice .pr-check{display:flex;align-items:center;min-height:44px;gap:9px;color:var(--ink);font-size:.93rem}
+.pr-check input,.pr-compare input{accent-color:var(--red)}
+.pr-check input{width:1.15rem;height:1.15rem}
+.pr-practice .pr-field{display:flex;justify-content:space-between;align-items:center;gap:9px;margin:9px 0}
+.pr-field label{font-size:.92rem;font-weight:650}
+.pr-field select{appearance:none;min-height:44px;padding:6px 31px 6px 10px;background:var(--paper-light);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23355343' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 7px center;background-size:16px;border:1px solid var(--line);border-radius:8px}
+.pr-practice .pr-colors{display:flex;flex-wrap:wrap;gap:5px 16px}
+.pr-colors label{display:flex;align-items:center;gap:6px;font-size:.89rem}
+.pr-colors input[type=color]{width:44px;height:44px;border:0;background:transparent;padding:5px;cursor:pointer}
+.pr-practice .pr-colororder{padding:0;margin:6px 0 11px;list-style:none}
+.pr-colororder li{display:flex;justify-content:space-between;align-items:center;min-height:40px;padding:3px 0;border-bottom:1px solid var(--line)}
+.pr-colororder li:last-child{border-bottom:0}
+.pr-colororder span{display:inline-flex;align-items:center;gap:8px}
+.pr-colororder i{width:14px;height:14px;border:1px solid #34271e35;border-radius:3px;background:var(--pigment)}
+.pr-colororder small{color:var(--muted);font-size:.85rem}
+.pr-colororder button{padding:5px 11px}
+.pr-practice .pr-stack{position:relative;overflow:hidden;border-radius:6px;--split:42%}
+.pr-stack .pr-compare-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0);box-shadow:none}
+.pr-split{position:absolute;left:var(--split);top:0;bottom:0;width:2px;background:#fff2cf;box-shadow:0 0 3px #33271f99;transform:translateX(-1px);pointer-events:none}
+.pr-compare .pr-compare-labels{display:flex;justify-content:space-between;font-size:.89rem;color:var(--muted);margin:7px 0 5px}
+.pr-compare label:not(.pr-check){display:block;font-size:.88rem;color:var(--green);font-weight:650}
+.pr-compare input[type=range]{width:100%;height:37px;margin:0;cursor:ew-resize}
+.pr-material{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;align-items:start}
+.pr-practice .pr-footer{margin:16px 0 0}
+.pr-practice .pr-reset{max-width:420px}
+@media(max-width:600px){.pr-material{grid-template-columns:1fr}.pr-practice .fy-ws-head p,.pr-practice .fy-ws-steps{margin-bottom:12px}.pr-practice .pr-footer{gap:7px 13px}}
+.pr-sample-picker{display:grid;gap:6px;max-width:23rem;margin-bottom:12px;font-weight:650}.pr-sample-picker select{min-width:0;width:100%;padding:8px 10px;min-height:44px;background:var(--paper-light);border:1px solid var(--line);border-radius:8px}.pr-samples .pr-mini{margin:0 0 12px}.pr-samples .fy-actions{margin-top:10px}

@@ -1,0 +1,7 @@
+.fy-backup{min-width:0}
+.fy-backup .fy-px-header{margin-bottom:6px}
+.fy-backup .fy-bu-count{color:var(--green);font-size:.875rem;font-weight:650;margin:10px 0}
+.fy-backup .fy-bu-status{margin:12px 0 0;color:var(--muted);overflow-wrap:anywhere}
+.fy-backup .fy-bu-status:empty{margin:0}
+.fy-backup .fy-bu-review{border:1px solid var(--line);border-radius:10px;background:var(--paper-light);margin-top:12px;padding:12px 14px}
+.fy-backup .fy-bu-review p{margin:0 0 10px}

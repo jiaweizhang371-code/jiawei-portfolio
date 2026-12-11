@@ -22,6 +22,8 @@
     ["longevity","连年有余 人寿年丰","吉祥","邰怡",museum,"两张年画分别借题名表达有余与丰年长寿。成组阅读时，可比较它们怎样用不同的画面表达相近的祝愿。","检查作品题名与画面对应关系，再找出两幅图中最先吸引你的轮廓或色块。","color"],
     ["master","童子抱鱼（画面描述）","吉祥","来源页未署名",shaanxi,"童子与鱼组合出现在贺岁题材中。本图采用描述性的画面标题，便于在资料页上核对。","观察鱼和童子轮廓相接的地方：墨线如何帮助分清前后？","color"]
   ].map(([id,title,category,author,source,description,observe,lesson],i) => ({id,title,category,author,artist:author,source,description,observe,lesson,image:`images/${id}.jpg`,n:i+1}));
+  const firstMaterialNumber=artworks.length+1;
+  artworks.push(...(window.FieldMediaData?.collectionRows||[]).map((work,i)=>({...work,n:firstMaterialNumber+i})));
   const lessons = [
     {id:"context", title:"从凤翔认识木版年画", subtitle:"知道它从哪来，再看它印什么。", image:"tradition", imageSource:shaanxi, mins:3, source:heritage, sections:[["从使用场景认识年画","凤翔木版年画流传于陕西宝鸡凤翔。了解一张年画，可以先问它画的是什么、原来为什么印、挂在哪里。门画、吉祥画和故事画提供了不同的观察入口。"],["从画面回到木版","一张纸上的图像，可以从轮廓、颜色、题材三个角度分别观看。接下来的课程把观看重点从画面移到制版与套印，再回到节俗使用。"]], tip:"在展厅找一张吉祥画和一张门画，各用一句话说说它们可能表达的愿望。", art:"tradition"},
     {id:"draft", title:"起稿、工具与材料", subtitle:"从纸上的画稿，到木板上的图样。", image:"archive", imageCaption:"邰立平绘画资料",mins:4,source:shaanxi, sections:[["先安排线条和色块","动刀前先处理画稿，让轮廓、疏密与留白看得清楚。观察画稿时，可以分别寻找决定外形的主要线条、表现衣饰或鳞纹的细节，以及准备上色的范围。"],["反向关系和后续转印","印版上的图样印到纸上会左右翻转。理解这一关系，可以把透明纸上的字或图案翻过来看：材料不同，映射关系相同。"]],tip:"想一想：如果年画上有字，版面和最终印张上的字会不会朝向相同？",art:"family"},

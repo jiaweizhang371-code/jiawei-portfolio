@@ -45,13 +45,13 @@
     ['M340 166Q372 165 377 202Q371 236 342 236Q319 227 318 200Q319 180 340 166Z',0]
   ];
   const colorVoids={peony:{2:3},fruit:{3:4,5:6}};
-  function drawLayer(c,id,n,mono=false){
+  function drawLayer(c,id,n,mono=false,override){
     const a={fish,peony,fruit}[id], col=motifs[id].colors;
     const line=n===0; c.lineCap='round'; c.lineJoin='round';
     a.forEach(([d,k,open],idx)=>{
       if(line){path(c,d,null,mono?'#edcc8a':ink,open?2.5:4);return;}
       if(k!==n-1)return;
-      const fill=mono?'#b87e49':col[k],hole=colorVoids[id]?.[idx];
+      const fill=mono?'#b87e49':(override||col[k]),hole=colorVoids[id]?.[idx];
       if(hole!==undefined){const mask=d+' '+a[hole][0];let p=cached.get(mask);if(!p){p=new Path2D(mask);cached.set(mask,p);}c.fillStyle=fill;c.fill(p,'evenodd');}
       else path(c,d,open?null:fill,open?fill:null,open?5:4);
     });
@@ -70,8 +70,8 @@
       for(let j=0;j<9;j++){c.beginPath();c.moveTo(136+j*26,303);c.lineTo(140+j*26,297);c.lineTo(144+j*26,303);c.lineTo(140+j*26,310);c.closePath();c.fillStyle=mono?'#805039':paper;c.fill();}
       for(const [x,y] of [[31,31],[449,31],[31,321],[449,321]])ellipse(c,x,y,4,4,0,l);
     }else if(id==='fruit'&&n===2){
-      for(let j=0;j<4;j++) for(let i=0;i<(j===0?3:4);i++)ellipse(c,175+i*20+(j%2)*7,175+j*19,6,8,0.23,mono?'#b87e49':col[1]);
-      for(let j=0;j<3;j++) for(let i=0;i<2;i++)ellipse(c,333+i*15+(j%2)*4,184+j*16,4.8,7,0.25,mono?'#b87e49':col[1]);
+      for(let j=0;j<4;j++) for(let i=0;i<(j===0?3:4);i++)ellipse(c,175+i*20+(j%2)*7,175+j*19,6,8,0.23,mono?'#b87e49':(override||col[1]));
+      for(let j=0;j<3;j++) for(let i=0;i<2;i++)ellipse(c,333+i*15+(j%2)*4,184+j*16,4.8,7,0.25,mono?'#b87e49':(override||col[1]));
     }
   }
   const buffer=document.createElement('canvas');buffer.width=W;buffer.height=H;
@@ -163,6 +163,6 @@
       if(a==='again')go('motif');
     });
   }
-  function render(parts,target){mount=target;const map={motif:stageMotif,carve:stageCarve,plates:stagePlates,register:stageRegister,imprint:stageImprint,result:stageResult};(map[parts[0]]||stageStart)();}
-  window.Workshop={render};
+  function render(parts,target){mount=target;const map={motif:stageMotif,carve:stageCarve,plates:stagePlates,register:stageRegister,imprint:stageImprint,result:stageResult};(map[parts[0]]||stageStart)();const mediaStage={motif:'draft',carve:'carve',plates:'press',register:'register',imprint:'press',result:'finish'}[parts[0]];if(mediaStage)mount.querySelector('.fy-ws')?.insertAdjacentHTML('beforeend',window.FieldMedia?.stagePanel(mediaStage)||'');}
+  window.Workshop={render,paintLayer:drawLayer};
 })();

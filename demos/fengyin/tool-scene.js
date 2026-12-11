@@ -74,7 +74,7 @@
       '<g fill="none" stroke="#efd6b5" stroke-width="3.4" stroke-linecap="square"><path d="M34 40L71 34M42 39V50L64 47V59L38 63M34 73L71 67M53 35V73M33 50L34 73M72 45V67"/></g></g>' + tag(8, 122, '试印') + '</a>' +
       '</svg><span class="tscene-number" aria-hidden="true">凤印 / 工艺案台</span></div><p class="tscene-cue">点一点案上的朱砂小印<span aria-hidden="true"> · </span>看工具，也可动手试印</p></section>';
     var svg = container.querySelector('.tscene-scene');
-    container.querySelector('.tscene-print').setAttribute('href', 'images/tradition.jpg');
+    container.querySelector('.tscene-print').setAttribute('href', options.image || 'images/tradition.jpg');
     container.querySelectorAll('[data-tscene-link]').forEach(function (link) {
       link.setAttribute('href', targets[link.getAttribute('data-tscene-link')]);
     });

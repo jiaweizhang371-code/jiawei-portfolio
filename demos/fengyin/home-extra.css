@@ -1,0 +1,9 @@
+.fy-picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;margin-top:24px}
+.fy-pick{background:var(--paper-light);border:1px solid var(--line);border-radius:var(--radius);padding:16px 21px;min-width:0}
+.fy-pick p{margin:4px 0;color:var(--muted)}.fy-pick a+a,.fy-stateboard a+a{margin-left:14px}
+.fy-stateboard{margin:20px 0 0;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(16px,4vw,36px);align-items:center;padding:clamp(12px,2.4vw,25px);background:var(--paper-light);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.fy-statecanvas{min-width:0;display:grid;place-items:center;background:var(--paper);border-radius:10px;overflow:hidden}
+.fy-statecanvas canvas{display:block;width:100%;height:auto;max-height:300px;object-fit:contain;touch-action:pan-y}
+.fy-stateboard h3{margin:3px 0 10px;font:700 clamp(23px,3vw,32px)/1.25 var(--serif)}.fy-stateboard p{color:var(--muted);margin:8px 0}.fy-stateboard small{display:block;margin-top:7px;color:var(--muted)}
+.fy-statetabs{display:flex;flex-wrap:wrap;gap:7px}.fy-statetabs button{background:var(--paper-light);border:1px solid var(--line);border-radius:9px;min-height:44px;padding:5px 12px}.fy-statetabs button[aria-pressed=true]{color:var(--red);background:#f5ebe6;border-color:#ecdcd4;font-weight:700}
+@media(max-width:600px){.fy-pick{padding:12px 15px}.fy-stateboard{grid-template-columns:minmax(0,1fr)}.fy-statecanvas canvas{max-height:225px}}

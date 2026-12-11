@@ -1,0 +1,14 @@
+.fy-pn-card>h2,.fy-pn-related>h2{margin:5px 0 11px}
+.fy-pn-preview{border-left:2px solid var(--gold);padding:4px 0 4px 14px;margin:12px 0 18px;overflow-wrap:anywhere}
+.fy-pn-preview strong{font:700 clamp(19px,3vw,26px)/1.35 var(--serif)}
+.fy-pn-preview .fy-pn-meta{font-size:.875rem;margin:5px 0 0}.fy-pn-preview .fy-pn-note{white-space:pre-wrap;margin:7px 0 0}
+.fy-pn-card details{border-top:1px solid var(--line);margin:8px 0 12px}.fy-pn-card summary{min-height:44px;padding:9px 0;cursor:pointer;color:var(--green);font-weight:700}
+.fy-pn-card form{display:grid;gap:12px}.fy-pn-card label{display:grid;gap:3px;font-weight:650}.fy-pn-card label small{font-weight:400;color:var(--muted)}
+.fy-pn-card input,.fy-pn-card textarea{min-width:0;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--paper-light);color:var(--ink)}
+.fy-pn-card textarea{resize:vertical}.fy-pn-card form .fy-pn-status{margin:0 0 4px}
+.fy-pn-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(7px,2vw,14px)}
+.fy-pn-compare figure{margin:0;background:var(--paper-light);border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.fy-pn-compare img{display:block;width:100%;aspect-ratio:1.55;object-fit:contain;background:var(--paper);padding:7px}
+.fy-pn-compare figcaption{padding:10px;display:grid;overflow-wrap:anywhere}.fy-pn-compare figcaption span{color:var(--muted);font-size:.875rem}
+.fy-pn-timeline{padding-left:20px;margin-top:18px}.fy-pn-timeline li{padding:6px 0;overflow-wrap:anywhere}.fy-pn-timeline small{display:block;color:var(--muted)}
+.fy-printcard .fy-pn-chip{color:var(--green);overflow-wrap:anywhere;font-weight:700}
